@@ -1,0 +1,152 @@
+[gd_scene format=3 uid="uid://buv4fwslm5tw4"]
+
+[ext_resource type="Texture2D" uid="uid://cbgevtr7kx3lx" path="res://Singles/ME_Singles_Subway_and_Train_Station_32x32_Exterior_Train_Blue_Right.png" id="1_ld2t3"]
+[ext_resource type="Texture2D" uid="uid://d02eauwnuairc" path="res://Singles/ME_Singles_Subway_and_Train_Station_32x32_Interior_Train_Blue_Right.png" id="1_rs68n"]
+[ext_resource type="Script" uid="uid://dkha7y4qu6v7y" path="res://Scripts/new_script.gd" id="1_teelp"]
+[ext_resource type="Texture2D" uid="uid://dgqtfghsxlxp3" path="res://Singles/ME_Singles_Subway_and_Train_Station_32x32_Train_Blue_Single_Seat_11.png" id="3_bswtq"]
+[ext_resource type="Texture2D" uid="uid://5gwyecxghefo" path="res://Singles/ME_Singles_Subway_and_Train_Station_32x32_Train_Blue_Single_Seat_13.png" id="4_aavn5"]
+[ext_resource type="PackedScene" uid="uid://fw6vw2ll7kyy" path="res://Scenes/Train_Door.tscn" id="4_rs68n"]
+[ext_resource type="Texture2D" uid="uid://yyd1rgnhj4nr" path="res://Singles/ME_Singles_Subway_and_Train_Station_32x32_Train_Blue_Single_Seat_12.png" id="5_54ep0"]
+[ext_resource type="PackedScene" uid="uid://q4p6hdn5h368" path="res://Scenes/Train_Door_B.tscn" id="5_wylsd"]
+[ext_resource type="Texture2D" uid="uid://bg1qoipbuofyd" path="res://Singles/ME_Singles_Subway_and_Train_Station_32x32_Train_Blue_Support.png" id="6_dmd8p"]
+[ext_resource type="PackedScene" uid="uid://dw1f8i4x6us8d" path="res://Scenes/Train_Door_C.tscn" id="6_ig27c"]
+[ext_resource type="Texture2D" uid="uid://cpq52rafoshjt" path="res://Singles/ME_Singles_Subway_and_Train_Station_32x32_Train_Blue_Control_Panel.png" id="7_lpjw5"]
+[ext_resource type="Texture2D" uid="uid://cfqtunfmhfgb7" path="res://Singles/ME_Singles_Subway_and_Train_Station_32x32_Train_Blue_Control_Base.png" id="8_ypsny"]
+[ext_resource type="Texture2D" uid="uid://iw34md6xxjul" path="res://Singles/ME_Singles_Subway_and_Train_Station_32x32_Train_Green_Control_Seat_Right.png" id="9_e88ep"]
+[ext_resource type="Texture2D" uid="uid://cppu6s11ydd7q" path="res://Singles/ME_Singles_Subway_and_Train_Station_32x32_Train_Blue_Control_Buttons.png" id="10_mbbxb"]
+[ext_resource type="Texture2D" uid="uid://bbap5nr7bsb6p" path="res://Singles/ME_Singles_Subway_and_Train_Station_32x32_Train_Blue_Buttons.png" id="11_sd3vd"]
+[ext_resource type="Texture2D" uid="uid://b4smw7d6cu5eo" path="res://Singles/ME_Singles_Subway_and_Train_Station_32x32_Train_Blue_Single_Back_Seat_3.png" id="12_l4hv1"]
+[ext_resource type="Texture2D" uid="uid://cshfyl2bg37et" path="res://Singles/ME_Singles_Subway_and_Train_Station_32x32_Train_Blue_Single_Seat_14.png" id="13_c0fqk"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_teelp"]
+size = Vector2(46, 2)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bswtq"]
+size = Vector2(50, 2)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_aavn5"]
+size = Vector2(86, 2)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_54ep0"]
+size = Vector2(34, 2)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_dmd8p"]
+size = Vector2(32, 2)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_lpjw5"]
+size = Vector2(2, 52)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ypsny"]
+size = Vector2(48, 2)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_sd3vd"]
+size = Vector2(316, 2)
+
+[node name="Locomotive" type="Node2D" unique_id=266165107 node_paths=PackedStringArray("exterior", "area", "doors")]
+script = ExtResource("1_teelp")
+exterior = NodePath("Exterior")
+area = NodePath("Area2D")
+doors = [NodePath("Exterior/Node2D3"), NodePath("Exterior/Node2D2"), NodePath("Exterior/Node2D")]
+
+[node name="Interior" type="Node2D" parent="." unique_id=1460698580]
+
+[node name="Sprite2D2" type="Sprite2D" parent="Interior" unique_id=945340481]
+texture = ExtResource("1_rs68n")
+
+[node name="MeSinglesSubwayAndTrainStation32x32TrainBlueSingleSeat11" type="Sprite2D" parent="Interior" unique_id=642959778]
+position = Vector2(-90, -22)
+texture = ExtResource("3_bswtq")
+
+[node name="MeSinglesSubwayAndTrainStation32x32TrainBlueSingleSeat13" type="Sprite2D" parent="Interior" unique_id=1192078170]
+position = Vector2(-4, -22)
+texture = ExtResource("4_aavn5")
+
+[node name="MeSinglesSubwayAndTrainStation32x32TrainBlueSingleSeat12" type="Sprite2D" parent="Interior" unique_id=1453913544]
+position = Vector2(-54, -22)
+texture = ExtResource("5_54ep0")
+
+[node name="MeSinglesSubwayAndTrainStation32x32TrainBlueSupport" type="Sprite2D" parent="Interior" unique_id=1189041786]
+position = Vector2(-78, -14)
+texture = ExtResource("6_dmd8p")
+
+[node name="MeSinglesSubwayAndTrainStation32x32TrainBlueControlPanel" type="Sprite2D" parent="Interior" unique_id=84880010]
+position = Vector2(136, 4)
+texture = ExtResource("7_lpjw5")
+
+[node name="MeSinglesSubwayAndTrainStation32x32TrainBlueControlBase" type="Sprite2D" parent="Interior" unique_id=2137702433]
+position = Vector2(106, -8)
+texture = ExtResource("8_ypsny")
+
+[node name="MeSinglesSubwayAndTrainStation32x32TrainGreenControlSeatRight" type="Sprite2D" parent="Interior" unique_id=1041502331]
+position = Vector2(102, 4)
+texture = ExtResource("9_e88ep")
+
+[node name="MeSinglesSubwayAndTrainStation32x32TrainBlueControlButtons" type="Sprite2D" parent="Interior" unique_id=351312862]
+position = Vector2(122, -28)
+texture = ExtResource("10_mbbxb")
+
+[node name="MeSinglesSubwayAndTrainStation32x32TrainBlueButtons" type="Sprite2D" parent="Interior" unique_id=1981815037]
+position = Vector2(-118, -31)
+texture = ExtResource("11_sd3vd")
+
+[node name="MeSinglesSubwayAndTrainStation32x32TrainBlueSingleBackSeat3" type="Sprite2D" parent="Interior" unique_id=1502988755]
+position = Vector2(-26, 40)
+texture = ExtResource("12_l4hv1")
+
+[node name="MeSinglesSubwayAndTrainStation32x32TrainBlueSingleSeat14" type="Sprite2D" parent="Interior" unique_id=1840724716]
+position = Vector2(44, -22)
+texture = ExtResource("13_c0fqk")
+
+[node name="MeSinglesSubwayAndTrainStation32x32TrainBlueSupport2" type="Sprite2D" parent="Interior" unique_id=1364929625]
+position = Vector2(56, -14)
+texture = ExtResource("6_dmd8p")
+
+[node name="Exterior" type="Node2D" parent="." unique_id=1242881110]
+
+[node name="Sprite2D" type="Sprite2D" parent="Exterior" unique_id=1862485995]
+texture = ExtResource("1_ld2t3")
+
+[node name="Node2D3" parent="Exterior" unique_id=1831327352 instance=ExtResource("6_ig27c")]
+position = Vector2(114, 26)
+
+[node name="Node2D2" parent="Exterior" unique_id=2068709415 instance=ExtResource("5_wylsd")]
+position = Vector2(46, 26)
+
+[node name="Node2D" parent="Exterior" unique_id=332477756 instance=ExtResource("4_rs68n")]
+position = Vector2(-88, 26)
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1527802099]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=232106520]
+position = Vector2(47, 53)
+shape = SubResource("RectangleShape2D_teelp")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="Area2D" unique_id=1712925868]
+position = Vector2(-87, 53)
+shape = SubResource("RectangleShape2D_bswtq")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1460382589]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1115377979]
+position = Vector2(-19, 53)
+shape = SubResource("RectangleShape2D_aavn5")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="StaticBody2D" unique_id=2014584888]
+position = Vector2(87, 53)
+shape = SubResource("RectangleShape2D_54ep0")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="StaticBody2D" unique_id=300189892]
+position = Vector2(140, 53)
+shape = SubResource("RectangleShape2D_dmd8p")
+
+[node name="CollisionShape2D4" type="CollisionShape2D" parent="StaticBody2D" unique_id=1774535759]
+position = Vector2(155, 26)
+shape = SubResource("RectangleShape2D_lpjw5")
+
+[node name="CollisionShape2D5" type="CollisionShape2D" parent="StaticBody2D" unique_id=1991214829]
+position = Vector2(-136, 53)
+shape = SubResource("RectangleShape2D_ypsny")
+
+[node name="CollisionShape2D8" type="CollisionShape2D" parent="StaticBody2D" unique_id=771362926]
+position = Vector2(-2, -1)
+shape = SubResource("RectangleShape2D_sd3vd")

@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://dtwdj87gd24ba"]
+
+[ext_resource type="Script" uid="uid://d0eadk6s3ob7o" path="res://Scripts/control.gd" id="1_3kf3n"]
+
+[node name="Control" type="Control" unique_id=1382531270]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_3kf3n")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=47080460]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Server" type="Button" parent="VBoxContainer" unique_id=12484538]
+layout_mode = 2
+text = "Server"
+
+[node name="Client" type="Button" parent="VBoxContainer" unique_id=723620221]
+layout_mode = 2
+text = "Client"
+
+[connection signal="pressed" from="VBoxContainer/Server" to="." method="_on_server_pressed"]
+[connection signal="pressed" from="VBoxContainer/Client" to="." method="_on_client_pressed"]

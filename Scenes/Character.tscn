@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://dimnkacf20ohr"]
+
+[ext_resource type="Script" uid="uid://dl45qb4dbpw0s" path="res://Character.gd" id="1_0y7nr"]
+[ext_resource type="Texture2D" uid="uid://cohvcs2ix6xr8" path="res://icon.svg" id="2_jo2ib"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jo2ib"]
+size = Vector2(27, 25)
+
+[sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_jo2ib"]
+properties/0/path = NodePath(".:position")
+properties/0/spawn = true
+properties/0/replication_mode = 1
+
+[node name="Node2D" type="CharacterBody2D" unique_id=655686923 groups=["player"]]
+script = ExtResource("1_0y7nr")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=511770239]
+position = Vector2(0.32400036, -0.32499933)
+scale = Vector2(0.21368751, 0.19257814)
+texture = ExtResource("2_jo2ib")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=474444577]
+position = Vector2(0.5, -0.5)
+shape = SubResource("RectangleShape2D_jo2ib")
+
+[node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="." unique_id=1501840530]
+replication_config = SubResource("SceneReplicationConfig_jo2ib")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=691862747]
+enabled = false

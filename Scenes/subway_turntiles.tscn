@@ -1,0 +1,146 @@
+[gd_scene format=3 uid="uid://vxklneyur3ae"]
+
+[ext_resource type="Texture2D" uid="uid://t5xop2wt8a40" path="res://Animated/Subway_Turnstile_32x32.png" id="1_7w54f"]
+[ext_resource type="Script" uid="uid://mf7v44716nof" path="res://Scripts/turntiles.gd" id="1_pr72v"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pr72v"]
+atlas = ExtResource("1_7w54f")
+region = Rect2(384, 0, 64, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vqdww"]
+atlas = ExtResource("1_7w54f")
+region = Rect2(448, 0, 64, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yi8hi"]
+atlas = ExtResource("1_7w54f")
+region = Rect2(512, 0, 64, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_p4knx"]
+atlas = ExtResource("1_7w54f")
+region = Rect2(576, 0, 64, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5x2is"]
+atlas = ExtResource("1_7w54f")
+region = Rect2(640, 0, 64, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sqbe1"]
+atlas = ExtResource("1_7w54f")
+region = Rect2(704, 0, 64, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ahhpu"]
+atlas = ExtResource("1_7w54f")
+region = Rect2(0, 0, 64, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8onpo"]
+atlas = ExtResource("1_7w54f")
+region = Rect2(64, 0, 64, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_k57pf"]
+atlas = ExtResource("1_7w54f")
+region = Rect2(128, 0, 64, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_alv8k"]
+atlas = ExtResource("1_7w54f")
+region = Rect2(192, 0, 64, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_u3ej3"]
+atlas = ExtResource("1_7w54f")
+region = Rect2(256, 0, 64, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_htcwj"]
+atlas = ExtResource("1_7w54f")
+region = Rect2(320, 0, 64, 128)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_tnxdv"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pr72v")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vqdww")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yi8hi")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_p4knx")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5x2is")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_sqbe1")
+}],
+"loop": false,
+"name": &"close",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ahhpu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8onpo")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_k57pf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_alv8k")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_u3ej3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_htcwj")
+}],
+"loop": false,
+"name": &"open",
+"speed": 10.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7w54f"]
+size = Vector2(44, 36)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pr72v"]
+size = Vector2(44, 36)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vqdww"]
+size = Vector2(44, 28)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_yi8hi"]
+size = Vector2(6, 28)
+
+[node name="SubwayTurntiles" type="Node2D" unique_id=1372427813]
+script = ExtResource("1_pr72v")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1044809198]
+sprite_frames = SubResource("SpriteFrames_tnxdv")
+animation = &"open"
+frame = 5
+frame_progress = 1.0
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1045049997]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1406042865]
+position = Vector2(4, -20)
+shape = SubResource("RectangleShape2D_7w54f")
+
+[node name="StaticBody2D2" type="StaticBody2D" parent="." unique_id=802894909]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D2" unique_id=189562396]
+position = Vector2(4, 44)
+shape = SubResource("RectangleShape2D_pr72v")
+
+[node name="TriggerArea" type="Area2D" parent="." unique_id=1523167098]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TriggerArea" unique_id=1712997559]
+position = Vector2(4, 12)
+shape = SubResource("RectangleShape2D_vqdww")
+
+[node name="DoorBlock" type="StaticBody2D" parent="." unique_id=2129853998]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DoorBlock" unique_id=1805376166]
+position = Vector2(-7, 12)
+shape = SubResource("RectangleShape2D_yi8hi")

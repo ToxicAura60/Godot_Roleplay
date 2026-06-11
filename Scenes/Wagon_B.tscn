@@ -1,0 +1,82 @@
+[gd_scene format=3 uid="uid://slqpq5dgsuq1"]
+
+[ext_resource type="Texture2D" uid="uid://cpdn4p3igewpr" path="res://Singles/ME_Singles_Subway_and_Train_Station_32x32_Interior_Train_Blue_Middle.png" id="1_pa0n1"]
+[ext_resource type="Script" uid="uid://dkha7y4qu6v7y" path="res://Scripts/new_script.gd" id="1_xjxer"]
+[ext_resource type="Texture2D" uid="uid://g0d76r3sas4q" path="res://Singles/ME_Singles_Subway_and_Train_Station_32x32_Exterior_Train_Blue_Middle.png" id="2_soxvk"]
+[ext_resource type="PackedScene" uid="uid://fw6vw2ll7kyy" path="res://Scenes/Train_Door.tscn" id="3_xjxer"]
+[ext_resource type="PackedScene" uid="uid://q4p6hdn5h368" path="res://Scenes/Train_Door_B.tscn" id="4_soxvk"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_40kcv"]
+size = Vector2(50, 2)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2ar1v"]
+size = Vector2(88, 2)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7dkxj"]
+size = Vector2(90, 2)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_b0pq3"]
+size = Vector2(320, 2)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vvvl2"]
+size = Vector2(46, 2)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_soxvk"]
+size = Vector2(46, 2)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xjxer"]
+size = Vector2(2, 52)
+
+[node name="Node2D" type="Node2D" unique_id=1341598200 node_paths=PackedStringArray("exterior", "area", "doors")]
+script = ExtResource("1_xjxer")
+exterior = NodePath("Exterior")
+area = NodePath("Area2D")
+doors = [NodePath("Exterior/Node2D"), NodePath("Exterior/Node2D2")]
+
+[node name="Interior" type="Node2D" parent="." unique_id=427306523]
+
+[node name="Sprite2D2" type="Sprite2D" parent="Interior" unique_id=1805485825]
+texture = ExtResource("1_pa0n1")
+
+[node name="Exterior" type="Node2D" parent="." unique_id=177204970]
+
+[node name="Node2D" parent="Exterior" unique_id=332477756 instance=ExtResource("3_xjxer")]
+position = Vector2(-88, 26)
+
+[node name="Sprite2D" type="Sprite2D" parent="Exterior" unique_id=245883560]
+texture = ExtResource("2_soxvk")
+
+[node name="Node2D2" parent="Exterior" unique_id=1230269526 instance=ExtResource("4_soxvk")]
+position = Vector2(46, 26)
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1374844366]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=35716227]
+position = Vector2(-135, 53)
+shape = SubResource("RectangleShape2D_40kcv")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="StaticBody2D" unique_id=1466745638]
+position = Vector2(-20, 53)
+shape = SubResource("RectangleShape2D_2ar1v")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="StaticBody2D" unique_id=852296928]
+position = Vector2(115, 53)
+shape = SubResource("RectangleShape2D_7dkxj")
+
+[node name="CollisionShape2D5" type="CollisionShape2D" parent="StaticBody2D" unique_id=933735978]
+position = Vector2(0, -1)
+shape = SubResource("RectangleShape2D_b0pq3")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=616326560]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1109585687]
+position = Vector2(47, 53)
+shape = SubResource("RectangleShape2D_vvvl2")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="Area2D" unique_id=275840668]
+position = Vector2(-87, 53)
+shape = SubResource("RectangleShape2D_soxvk")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="Area2D" unique_id=544159652]
+position = Vector2(-159, 26)
+shape = SubResource("RectangleShape2D_xjxer")

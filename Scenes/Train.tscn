@@ -1,0 +1,42 @@
+[gd_scene format=3 uid="uid://h3ety7ql3e2g"]
+
+[ext_resource type="Script" uid="uid://cyn1wamigil3a" path="res://Scripts/train.gd" id="1_410xt"]
+[ext_resource type="PackedScene" uid="uid://buv4fwslm5tw4" path="res://Scenes/Locomotive.tscn" id="1_u4g8p"]
+[ext_resource type="PackedScene" uid="uid://ciyrbmog2yw2q" path="res://Scenes/Wagon_A.tscn" id="2_410xt"]
+[ext_resource type="PackedScene" uid="uid://slqpq5dgsuq1" path="res://Scenes/Wagon_B.tscn" id="3_4ebld"]
+
+[sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_410xt"]
+properties/0/path = NodePath(".:position")
+properties/0/spawn = true
+properties/0/replication_mode = 1
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_410xt"]
+size = Vector2(82, 52)
+
+[node name="Node2D" type="CharacterBody2D" unique_id=1103415535 node_paths=PackedStringArray("wagons")]
+script = ExtResource("1_410xt")
+wagons = [NodePath("Locomotive"), NodePath("Node2D"), NodePath("Node2D2"), NodePath("Node2D3"), NodePath("Node2D4")]
+
+[node name="Locomotive" parent="." unique_id=266165107 instance=ExtResource("1_u4g8p")]
+position = Vector2(163, -63)
+
+[node name="Node2D" parent="." unique_id=1290838393 instance=ExtResource("2_410xt")]
+position = Vector2(-1101, -63)
+
+[node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="." unique_id=1779076045]
+replication_config = SubResource("SceneReplicationConfig_410xt")
+
+[node name="Node2D2" parent="." unique_id=1341598200 instance=ExtResource("3_4ebld")]
+position = Vector2(-157, -63)
+
+[node name="Node2D3" parent="." unique_id=1079714201 instance=ExtResource("3_4ebld")]
+position = Vector2(-477, -63)
+
+[node name="Node2D4" parent="." unique_id=768932291 instance=ExtResource("3_4ebld")]
+position = Vector2(-797, -63)
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1874037814]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1249295360]
+position = Vector2(276, -8)
+shape = SubResource("RectangleShape2D_410xt")
